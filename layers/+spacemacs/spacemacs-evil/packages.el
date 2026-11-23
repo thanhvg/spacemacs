@@ -47,9 +47,7 @@
         evil-visualstar
         (hideshow :location built-in)
         ;; vi-tilde-fringe
-        (term-cursor :location (recipe
-                               :fetcher github
-                               :repo "denrat/term-cursor.el"))
+        evil-terminal-cursor-changer
         eldoc))
 
 (defun spacemacs-evil/init-evil-anzu ()
@@ -369,6 +367,13 @@
     :if (not (display-graphic-p))
     :init
     (global-term-cursor-mode)))
+
+(defun spacemacs-evil/init-evil-terminal-cursor-changer ()
+  (use-package evil-terminal-cursor-changer
+    :unless (display-graphic-p)
+    :hook (tty-setup . evil-terminal-cursor-changer-activate)
+    :config
+    (evil-terminal-cursor-changer-activate)))
 
 ;; (defun spacemacs-evil/init-vi-tilde-fringe ()
 ;;   (spacemacs|do-after-display-system-init
