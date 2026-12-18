@@ -413,11 +413,9 @@
     ;; cleans ~/foo/bar/// to /, and ~/foo/bar/~/ to ~/.
     (add-hook 'rfn-eshadow-update-overlay-hook #'vertico-directory-tidy)
 
-    ;; vertico directory
-    (add-hook 'rfn-eshadow-update-overlay #'vertico-directory-tidy)
-
-    ;; Enable recursive minibuffers
-    (setq enable-recursive-minibuffers t)
+    ;; Extra key bindings for file-name prompts, e.g. ` to find a file in any
+    ;; subdirectory.
+    (add-hook 'minibuffer-setup-hook #'compleseus//setup-file-prompt)
 
     ;; when vertico is used set this so tab when doing M-: will show suggestions
     ;; https://github.com/minad/vertico/issues/24
@@ -431,6 +429,8 @@
 
     :config
     (define-key vertico-map (kbd "C-.") 'spacemacs/embark-select)
+    (define-key vertico-map (kbd "<next>") #'vertico-scroll-up)
+    (define-key vertico-map (kbd "<prior>") #'vertico-scroll-down)
     (when (spacemacs//support-hjkl-navigation-p)
       (define-key vertico-map (kbd "C-j") #'vertico-next)
       (define-key vertico-map (kbd "C-k") #'vertico-previous)
@@ -519,7 +519,8 @@
 (defun compleseus/pre-init-savehist ()
   (spacemacs|use-package-add-hook savehist
     :post-config
-    (add-to-list 'savehist-additional-variables '(vertico-repeat-history . 50))))
+    (add-to-list 'savehist-additional-variables '(vertico-repeat-history . 50))
+    (add-to-list 'savehist-additional-variables 'compleseus--last-search-directory)))
 
 (defun compleseus/init-nerd-icons-completion ()
   (use-package nerd-icons-completion

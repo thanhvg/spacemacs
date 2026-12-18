@@ -8,6 +8,7 @@
   - [[#rcirc][RCIRC]]
   - [[#slack][Slack]]
 - [[#checkers][Checkers]]
+  - [[#harper][Harper]]
   - [[#languagetool][LanguageTool]]
   - [[#spell-checking][Spell Checking]]
   - [[#syntax-checking][Syntax Checking]]
@@ -218,6 +219,7 @@
   - [[#chrome][Chrome]]
   - [[#claude-code-layer][Claude Code Layer]]
   - [[#cmake][CMake]]
+  - [[#codex-layer][Codex Layer]]
   - [[#command-log][Command-log]]
   - [[#dap][DAP]]
   - [[#debug][Debug]]
@@ -344,6 +346,24 @@ Features:
 - Notifications with [[https://github.com/jwiegley/alert][alert.el]]
 
 * Checkers
+** Harper
+[[file:+checkers/harper/README.org][+checkers/harper/README.org]]
+
+This layer provides grammar and spell checking using [[https://github.com/Automattic/harper][Harper]], an offline,
+privacy-first grammar checker written in Rust. It integrates with =lsp-mode= as
+an *add-on* language server so that =harper-ls= runs in the same buffer as the
+primary language server (e.g. =clangd= for C/C++), giving IDE-like grammar and
+spelling diagnostics for comments and prose alongside the compiler's own
+diagnostics.
+
+Features:
+- Fast, on-device grammar and spell checking without network calls.
+- Runs =harper-ls= in the same buffer as the primary LSP server (e.g. =clangd=)
+  thanks to lsp-mode's add-on client support.
+- Rich diagnostics via lsp-mode (surfaced through flycheck or flymake), aggregated from all attached servers.
+- Simple toggle to enable/disable Harper per major mode.
+- Customizable binary path and arguments.
+
 ** LanguageTool
 [[file:+checkers/languagetool/README.org][+checkers/languagetool/README.org]]
 
@@ -416,7 +436,6 @@ Mastering your choice of completion system will make you a Spacemacs power user.
 Features:
 - Project wide =grep= like text search via =helm-dir-smart-do-search=
 - Project wide text replacements using =helm-edit-mode=
-- Buffer wide dynamic text search via =helm-swoop=
 - Fuzzy matching for most =helm-sources=
 - Detailed configuration parameters for helms appearance
 - Intuitive =transient state=
@@ -2873,6 +2892,25 @@ Features:
   automatic generation of =compile_commands.json= (compile flags).
 - Run selected test using =Helm= interface via =helm-ctest=.
 - Extraction of compile parameters from =compile_commands.json= with [[https://github.com/atilaneves/cmake-ide][cmake-ide]]
+
+** Codex Layer
+[[file:+tools/codex/README.org][+tools/codex/README.org]]
+
+This layer adds support for [[https://github.com/dgillis/emacs-codex-ide][Codex IDE]], an Emacs package that provides
+seamless integration with the OpenAI Codex CLI for AI-assisted coding.
+
+Features:
+- AI-powered code editing and generation using Codex
+- Native integration with the =codex app-server= (no terminal wrapper)
+- Syntax-highlighted code blocks rendered with Emacs major modes
+- Diff rendering with a canonical session diff buffer
+- Clickable file and code references that jump to real buffers
+- Interactive in-buffer approval review flow
+- Expandable/collapsible transcript detail
+- Multi-project session management
+- Resume and continue conversations
+- Send prompts and images for analysis
+- Project-aware context handling
 
 ** Command-log
 [[file:+tools/command-log/README.org][+tools/command-log/README.org]]
