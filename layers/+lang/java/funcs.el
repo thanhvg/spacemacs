@@ -31,7 +31,8 @@
   (pcase java-backend
     ('lsp (spacemacs//java-setup-lsp))
     ('lspce (spacemacs//java-setup-lspce))
-    ('bridge (lsp-bridge-mode))))
+    ('bridge (lsp-bridge-mode))
+    ('vowls (spacemacs//vowls-setup))))
 
 (defun spacemacs//java-setup-dap ()
   "Conditionally setup elixir DAP integration."

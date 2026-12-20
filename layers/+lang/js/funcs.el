@@ -16,7 +16,8 @@
   "Conditionally setup javascript backend."
   (pcase js-backend
     ('tide (spacemacs//tide-setup))
-    ('lsp (lsp))))
+    ('lsp (lsp))
+    ('vowls (spacemacs//vowls-setup))))
 
 (defun spacemacs//js-setup-dap ()
   "Conditionally setup elixir DAP integration."

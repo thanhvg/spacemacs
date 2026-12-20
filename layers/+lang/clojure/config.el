@@ -47,5 +47,5 @@ Kaocha should be a dev-dependency or alias in a Clojure project.")
 
 (defvar clojure-backend (if (configuration-layer/layer-used-p 'lsp) 'lsp 'cider)
   "The backend to use for IDE features.
-Possible values are `lsp' and `cider'.
+Possible values are `lsp', `cider' and `vowls'.
 If `nil' then 'cider` is the default backend unless `lsp' layer is used")

@@ -390,7 +390,12 @@
     (add-to-list 'auto-mode-alist '("\\.boot\\'" . clojure-mode))
     ;; This regexp matches shebang expressions like `#!/usr/bin/env boot'
     (add-to-list 'magic-mode-alist '("#!.*boot\\s-*$" . clojure-mode))
-    (add-hook 'clojure-mode-hook #'spacemacs//clojure-setup-backend)
+    (spacemacs/add-to-hooks #'spacemacs//clojure-setup-backend
+                            '(clojure-mode-local-vars-hook
+                              clojurec-mode-local-vars-hook
+                              clojurescript-mode-local-vars-hook
+                              clojurex-mode-local-vars-hook))
+    (put 'clojure-backend 'safe-local-variable 'symbolp)
     ;; Define all the prefixes here, although most of them apply only to bindings in clj-refactor
     (let ((clj-refactor--key-binding-prefixes
            '(("mra" . "add")

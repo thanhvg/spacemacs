@@ -1,0 +1,105 @@
+#+TITLE: Vowls layer
+
+* Description
+This opt-in layer integrates [[https://github.com/conao3/vowls.el][vowls.el]], an asynchronous LSP client that
+can attach multiple language servers to one buffer. The layer does not
+start a client by itself: select =vowls= through a language backend in a
+project's =.dir-locals.el=.
+
+* Requirements
+- Emacs 31.1 or newer.
+- =vow= 0.2.0 or newer. The layer declares this package dependency.
+- A local checkout at =~/git/vowls.el=.
+- The language-server executables and any required server configuration
+  must be installed separately and available to Emacs.
+
+The current Spacemacs Java backend's =lsp-java= setup is not reused by
+Vowls, and this layer does not install language servers or provide the
+Java-specific LSP/DAP integration from =lsp-java=.
+
+* Enable the layer
+Add =vowls= to =dotspacemacs-configuration-layers= alongside the language
+layers you use, for example:
+
+#+begin_src emacs-lisp
+  (setq-default dotspacemacs-configuration-layers
+                '(java js clojure vowls))
+#+end_src
+
+The layer must be enabled explicitly. Directory-local variables are
+applied after startup dependency discovery, so selecting =vowls= in a
+project cannot enable the layer for you.
+
+* Select Vowls per project
+Set the language backend in the project's =.dir-locals.el=. Include only
+the modes used by the project; the following shows all supported source
+modes:
+
+#+begin_src emacs-lisp
+  ((java-mode (java-backend . vowls))
+   (java-ts-mode (java-backend . vowls))
+   (js-ts-mode (js-backend . vowls))
+   (typescript-ts-mode (js-backend . vowls))
+   (tsx-ts-mode (js-backend . vowls))
+   (clojure-mode (clojure-backend . vowls))
+   (clojurec-mode (clojure-backend . vowls))
+   (clojurescript-mode (clojure-backend . vowls))
+   (clojurex-mode (clojure-backend . vowls)))
+#+end_src
+
+Existing backend values such as =lsp=, =lspce=, =bridge=, =meghanada=,
+=tide= and =cider= continue to work. CIDER's REPL and interaction modes
+are not started as Vowls language-server buffers.
+
+* Configure language servers
+=vowls-server-programs= uses the =eglot-server-programs= mode/contact
+format. Vowls checks this table first and falls back to
+=eglot-server-programs= for modes without a Vowls entry. Its
+=vowls-workspace-configuration= also falls back to
+=eglot-workspace-configuration= when unset. Server commands and options
+must match the server you installed; they are not installed automatically.
+
+Vowls guesses an LSP language ID by removing =-mode= or =-ts-mode= from
+the current major mode's name. These are the resulting defaults for the
+modes used by this layer; a server may require a different ID:
+
+| Major mode            | Guessed language ID | Common override for server configurations |
+|-----------------------+---------------------+--------------------------------------------|
+| =java-mode=           | =java=              | =java=                                      |
+| =java-ts-mode=        | =java=              | =java=                                      |
+| =js-ts-mode=          | =js=                | =javascript=                                |
+| =typescript-ts-mode=  | =typescript=        | =typescript=                                |
+| =tsx-ts-mode=         | =tsx=               | =typescriptreact=                           |
+| =clojure-mode=        | =clojure=           | =clojure=                                   |
+| =clojurec-mode=       | =clojurec=          | =clojure=                                   |
+| =clojurescript-mode=  | =clojurescript=     | =clojure=                                   |
+| =clojurex-mode=       | =clojurex=          | =clojure=                                   |
+
+Use a mode key of the form =(MODE :language-id ID)= to override the
+guessed ID. For example, the following illustrates the entry format;
+replace the command strings and arguments with those required by your
+installed servers:
+
+#+begin_src emacs-lisp
+  (setq vowls-server-programs
+        '(((java-mode :language-id "java")
+           . ("YOUR-JAVA-SERVER" "SERVER-ARGUMENT"))
+          ((js-ts-mode :language-id "javascript")
+           . ("YOUR-JAVASCRIPT-SERVER" "SERVER-ARGUMENT"))
+          ((typescript-ts-mode :language-id "typescript")
+           . ("YOUR-TYPESCRIPT-SERVER" "SERVER-ARGUMENT"))
+          ((tsx-ts-mode :language-id "typescriptreact")
+           . ("YOUR-TYPESCRIPT-SERVER" "SERVER-ARGUMENT"))
+          ((clojure-mode :language-id "clojure")
+           . ("YOUR-CLOJURE-SERVER" "SERVER-ARGUMENT"))))
+#+end_src
+
+Add corresponding entries for =java-ts-mode= and the other Clojure modes
+when they are not covered by a matching parent-mode entry. For example,
+the same Clojure server may need =:language-id "clojure"= for
+=clojurec-mode=, =clojurescript-mode= and =clojurex-mode=. Vowls does not
+assume that Java's =lsp-java= server setup or settings apply to these
+contacts.
+
+See the [[https://github.com/conao3/vowls.el][vowls.el documentation]] for additional server options and client
+customization.

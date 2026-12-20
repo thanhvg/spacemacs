@@ -27,7 +27,7 @@
 
 (defvar java-backend (if (configuration-layer/layer-used-p 'lsp) 'lsp 'meghanada)
   "The backend to use for IDE features.
-Possible values are `lsp', `lspce' or `meghanada'.
+Possible values are `lsp', `lspce', `bridge', `meghanada' or `vowls'.
 If `nil' then `meghanada' is the default backend unless `lsp' layer is used.")
 
 (defvar java-use-ts-mode nil "When non-nil, use `java-ts-mode' package.")

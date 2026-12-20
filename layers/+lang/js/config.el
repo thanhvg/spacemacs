@@ -15,7 +15,7 @@
 
 (defvar js-backend 'tide
   "The backend to use for IDE features.
-Possible values are `tide' and `lsp'.")
+Possible values are `tide', `lsp' and `vowls'.")
 
 (defvar js-fmt-tool 'web-beautify
   "The formatter to format a JavaScript file. Possible values are `web-beautify' and `prettier'.")

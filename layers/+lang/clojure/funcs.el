@@ -23,7 +23,10 @@
 
 (defun spacemacs//clojure-setup-backend ()
   "Conditionally setup clojure backend."
-  (when (eq clojure-backend 'lsp) (lsp-deferred)))
+  (pcase clojure-backend
+    ('lsp (lsp-deferred))
+    ('vowls (spacemacs//vowls-setup))
+    (_ nil)))
 
 (defun clojure/fancify-symbols (mode)
   "Pretty symbols for Clojure's anonymous functions and sets,
